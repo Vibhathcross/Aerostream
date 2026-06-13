@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-void: #05020a;
+  --bg-panel: rgba(15, 10, 28, 0.65);
+  --bg-dropdown: rgba(22, 14, 43, 0.95);
+  
+  --cyber-cyan: #00F2FE;
+  --mystic-purple: #7000FF;
+  --ethereal-pink: #FE019A;
+  --gold-shine: #ffd700;
+  
+  --text-primary: #F5F2FA;
+  --text-secondary: #9A8FA6;
+  --glass-border: rgba(112, 0, 255, 0.25);
+  --font-fantasy: 'Cinzel', serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.12) 0%, transparent 45%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+  user-select: none;
+  min-height: 100vh;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.glass-panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(112, 0, 255, 0.1);
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 0, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-cyan);
+}
+
+/* Animations & Glows */
+.hover-glow {
+  transition: all 250ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+}
+.hover-glow:hover {
+  border-color: var(--cyber-cyan);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.25), inset 0 0 10px rgba(0, 242, 254, 0.05);
+  transform: translateY(-1px);
+}
+
+.hover-text-glow {
+  transition: all 200ms ease;
+  cursor: pointer;
+}
+.hover-text-glow:hover {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+}
+
+/* Button Resets */
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+input {
+  outline: none;
+  font-family: inherit;
+}
